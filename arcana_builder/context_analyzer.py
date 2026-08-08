@@ -226,7 +226,7 @@ class ContextAnalyzer:
         "erp": {
             "domain": "erp",
             "triggers": ["erp", "planificacion de recursos", "gestion empresarial",
-                         "modulo contable", "facturacion electronica", "inventario"],
+                         "modulo contable", "facturacion electronica"],
             "regulations": [
                 "Normativa de protección de datos personales (GDPR/LGPD/Ley local)",
                 "Regulación de facturación electrónica del país (AFIP, SAT, SII, SUNAT)",

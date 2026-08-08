@@ -319,6 +319,7 @@ class RequirementsEngineer:
             "lead": {"name": "Lead", "fields": ["id", "nombre", "empresa", "email", "telefono", "fuente", "estado", "score"]},
             "oportunidad": {"name": "Opportunity", "fields": ["id", "lead_id", "valor", "probabilidad", "etapa", "fecha_cierre", "responsable"]},
             "campaña": {"name": "Campaign", "fields": ["id", "nombre", "tipo", "presupuesto", "fecha_inicio", "fecha_fin", "estado", "roi"]},
+            "campana": {"name": "Campaign", "fields": ["id", "nombre", "tipo", "presupuesto", "fecha_inicio", "fecha_fin", "estado", "roi"]},
         }
 
         # Siempre incluir User

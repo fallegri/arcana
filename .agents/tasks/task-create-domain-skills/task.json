@@ -1,7 +1,14 @@
 {
   "task_id": "task-create-domain-skills",
   "task_description": "Create domain-specific skills (ERP, CRM+IA, UX+IA) based on academic bibliography in skills/knowledge/, integrate them with RequirementsEngineer and ContextAnalyzer, and validate the full skill matching pipeline.",
-  "status": "in_progress",
-  "feature_order": ["FEAT-001", "FEAT-002", "FEAT-003", "FEAT-004"],
-  "blocked_reason": null
+  "status": "completed",
+  "feature_order": ["FEAT-001", "FEAT-002", "FEAT-003", "FEAT-004", "FEAT-005"],
+  "blocked_reason": null,
+  "verification": {
+    "build": "pass",
+    "tests": "pass",
+    "test_quality": "pass",
+    "docker_build": "skipped",
+    "summary": "All 4 core Python files compile. Validation script (scripts/validate_skills.py) runs 7 checks, all pass. 37 pytest tests in tests/unit/test_skill_integration.py all pass. Review fixes applied: ERP/CRM/UX triggers tightened to prevent false positives, 'campana' entity key added for tilde-free input, 'inventario' removed from ERP regulatory domain triggers to prevent double-triggering with ecommerce."
+  }
 }

@@ -56,7 +56,7 @@ def run_checks():
     # CHECK 2: Trigger matching for ERP keywords
     # ---------------------------------------------------------------
     try:
-        erp_input = "necesito un sistema erp con modulo de inventario y planilla"
+        erp_input = "necesito un sistema erp con modulo contable y planilla"
         erp_matches = matcher.match(erp_input)
         erp_skill_names = [s.config.name for s in erp_matches]
         passed = "ERP Systems" in erp_skill_names
@@ -96,7 +96,7 @@ def run_checks():
     # CHECK 4: Trigger matching for UX+IA keywords
     # ---------------------------------------------------------------
     try:
-        ux_input = "necesito mejorar la experiencia de usuario con prototipo y wireframe"
+        ux_input = "necesito mejorar la experiencia de usuario con wireframe y test de usabilidad"
         ux_matches = matcher.match(ux_input)
         ux_skill_names = [s.config.name for s in ux_matches]
         passed = "UX + Inteligencia Artificial" in ux_skill_names
