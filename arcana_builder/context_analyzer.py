@@ -254,6 +254,32 @@ class ContextAnalyzer:
                 "Metodología de implementación ERP — fases y factores críticos de éxito",
             ],
         },
+        "crm": {
+            "domain": "crm",
+            "triggers": ["crm", "gestion de clientes", "leads", "pipeline",
+                         "fidelizacion", "segmentacion de clientes"],
+            "regulations": [
+                "Ley de Protección de Datos Personales (GDPR/equivalente local)",
+                "Normativa anti-spam (CAN-SPAM/GDPR Art.7)",
+                "Regulación de consentimiento para comunicaciones comerciales",
+                "Normativa de portabilidad de datos del cliente",
+            ],
+            "questions": [
+                "¿En qué jurisdicción opera? (para normativa de protección de datos)",
+                "¿Recopila datos personales de clientes? ¿Cuáles?",
+                "¿Envía comunicaciones comerciales (email/SMS)? ¿Tiene consentimiento explícito?",
+                "¿Los datos se almacenan en servidores locales o en la nube?",
+                "¿Hay transferencia internacional de datos de clientes?",
+                "¿Existe un proceso para que el cliente solicite eliminación de sus datos?",
+                "¿Cuánto tiempo retiene los datos de clientes inactivos?",
+            ],
+            "bibliography": [
+                "Reglamento General de Protección de Datos (GDPR/UE) o equivalente local",
+                "Ley de Protección de Datos Personales del país",
+                "CAN-SPAM Act (si opera en USA) o regulación anti-spam local",
+                "ISO 27701 — Gestión de privacidad de la información",
+            ],
+        },
     }
 
     # Triggers para proceso UX completo
