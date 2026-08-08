@@ -2,7 +2,7 @@
   "task_id": "task-create-domain-skills",
   "task_description": "Create domain-specific skills (ERP, CRM+IA, UX+IA) based on academic bibliography in skills/knowledge/, integrate them with RequirementsEngineer and ContextAnalyzer, and validate the full skill matching pipeline.",
   "status": "completed",
-  "feature_order": ["FEAT-001", "FEAT-002", "FEAT-003", "FEAT-004", "FEAT-005"],
+  "feature_order": ["FEAT-001", "FEAT-002", "FEAT-003", "FEAT-004", "FEAT-005", "FEAT-006"],
   "blocked_reason": null,
   "verification": {
     "build": "pass",

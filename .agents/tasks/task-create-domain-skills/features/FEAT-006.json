@@ -2,7 +2,7 @@
   "id": "FEAT-006",
   "type": "fix",
   "description": "Address v2 semantic review findings: implement word-boundary matching for short triggers to prevent false positives (ux in luxury, erp in interprete, lead in leadership), and replace overly broad 'pipeline' trigger with 'pipeline de ventas' in CRM regulatory domain.",
-  "status": "in_progress",
+  "status": "completed",
   "steps": [
     "Modify SkillMatcher.match() to use space-padded matching: pad input text and triggers with spaces so short triggers only match as whole words",
     "Replace 'pipeline' with 'pipeline de ventas' in ContextAnalyzer CRM REGULATORY_DOMAINS triggers",
@@ -31,5 +31,5 @@
     "python -c \"import sys; sys.path.insert(0,'.'); from skills.skill_matcher import SkillMatcher; m=SkillMatcher(); r=m.match('mejorar ux del producto'); names=[s.config.name for s in r]; assert 'UX + Inteligencia Artificial' in names; print(f'PASS: ux still triggers when standalone. Got: {names}')\""
   ],
   "blocked_reason": null,
-  "findings": null
+  "findings": "All 48 pytest tests pass (37 original + 11 new). All 7 validation checks pass. Space-padded matching eliminates all substring false positives. Added 'leads' (plural) to CRM triggers since the space-padded approach requires exact word matching. Fixed the crm_ia prompt-loading test to use a proper CRM trigger phrase instead of the skill directory name."
 }
