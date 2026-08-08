@@ -223,6 +223,37 @@ class ContextAnalyzer:
                 "WCAG 2.1 (accesibilidad web)",
             ],
         },
+        "erp": {
+            "domain": "erp",
+            "triggers": ["erp", "planificacion de recursos", "gestion empresarial",
+                         "modulo contable", "facturacion electronica", "inventario"],
+            "regulations": [
+                "Normativa de protección de datos personales (GDPR/LGPD/Ley local)",
+                "Regulación de facturación electrónica del país (AFIP, SAT, SII, SUNAT)",
+                "Normativa tributaria y fiscal aplicable (IVA, retenciones, impuesto a las ganancias)",
+                "Regulaciones específicas del sector/industria (salud, alimentos, manufactura)",
+                "Normativa laboral para módulo de RRHH (jornada, licencias, aportes)",
+                "Normativa de auditoría y control interno (SOX, COBIT si aplica)",
+            ],
+            "questions": [
+                "¿En qué país/jurisdicción opera la empresa? (determina normativa fiscal y laboral)",
+                "¿Requiere facturación electrónica? ¿Con qué organismo? (AFIP, SAT, SII, SUNAT)",
+                "¿Hay requisitos de auditoría externa? ¿Qué información deben proveer a auditores?",
+                "¿Tienen datos históricos a migrar? ¿De qué sistemas? ¿Cuántos años de historia?",
+                "¿Con qué sistemas externos necesitan integrarse? (bancos, gobierno, logística, e-commerce)",
+                "¿Hay requisitos de segregación de funciones? (quien carga no aprueba)",
+                "¿Qué normativa de protección de datos aplica? (GDPR, habeas data local)",
+            ],
+            "bibliography": [
+                "ISO 9001:2015 — Sistemas de Gestión de Calidad (procesos ERP)",
+                "COBIT 2019 — Gobierno y Gestión de TI Empresarial",
+                "ITIL v4 — Gestión de Servicios de TI",
+                "Normativa de Facturación Electrónica del país",
+                "Ley de Protección de Datos Personales aplicable",
+                "García Sánchez, H. (2017). Análisis teórico de ERP y CRM",
+                "Metodología de implementación ERP — fases y factores críticos de éxito",
+            ],
+        },
     }
 
     # Triggers para proceso UX completo

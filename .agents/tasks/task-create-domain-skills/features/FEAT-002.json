@@ -1,0 +1,27 @@
+{
+  "id": "FEAT-002",
+  "type": "feat",
+  "description": "Create the CRM+IA skill based on the 7 CRM+IA knowledge files. Must cover: CRM fundamentals, AI integration patterns (predictive analytics, customer segmentation, chatbots, churn prediction), implementation methodology, and domain-specific elicitation questions. Based on knowledge from: crm integrado con ia.md, Analisis Comparativo de Herramientas CRM con Inteligencia Artificial.md, Implementacion de sistemas de inteligencia artificial integrados con CRM.md, and 4 other CRM+IA papers.",
+  "status": "pending",
+  "steps": [
+    "Create skills/crm_ia/skill.yaml with: name='CRM + Inteligencia Artificial', description covering CRM systems enhanced with AI for customer management, category='domain', priority=9, triggers=['crm','gestion de clientes','customer relationship','relacion con clientes','fidelizacion','contactos','oportunidades','pipeline de ventas','lead','segmentacion de clientes','churn','retencion','experiencia del cliente','customer experience','salesforce','hubspot','zoho'], dependencies=['sqlalchemy','fastapi','scikit-learn']",
+    "Create skills/crm_ia/prompts/fundamentals.md - Expert document covering: CRM definition and evolution (CRM I/II/III generations), core CRM modules (sales, marketing, service, analytics), CRM data model (contacts, accounts, opportunities, campaigns, interactions), KPIs (customer lifetime value, churn rate, conversion rate, NPS), and integration with other enterprise systems (ERP, email, social media).",
+    "Create skills/crm_ia/prompts/ai_integration.md - Expert document on AI capabilities in modern CRM: (1) Predictive lead scoring, (2) Customer segmentation with ML, (3) Churn prediction models, (4) Recommendation engines, (5) Chatbots and virtual assistants, (6) Sentiment analysis, (7) Campaign optimization, (8) Customer journey analytics. For each: algorithms used, data requirements, expected ROI (15-35% per bibliography), implementation complexity.",
+    "Create skills/crm_ia/prompts/implementation.md - Implementation methodology for CRM+IA projects based on bibliography findings: data quality as critical factor (85%+ completeness needed), technology adoption model (TAM/TPB framework), organizational change management, phases (assessment, data preparation, pilot, scaling), ROI timeline (12-24 months), and specific recommendations by company size (small/medium/large).",
+    "Create skills/crm_ia/prompts/questionnaire.md - Domain-specific elicitation questions for CRM+IA projects organized by area: (1) Current customer management (how they track leads, tools used), (2) Data readiness (volume, quality, sources), (3) Business objectives (retention, acquisition, upsell), (4) AI expectations and realistic scope, (5) Integration requirements, (6) Regulatory compliance (GDPR, data protection), (7) Budget and timeline constraints."
+  ],
+  "acceptance_criteria": [
+    "skills/crm_ia/skill.yaml exists and is valid YAML with all SkillConfig fields",
+    "skills/crm_ia/prompts/ contains fundamentals.md, ai_integration.md, implementation.md, questionnaire.md",
+    "ai_integration.md covers at least 6 AI capabilities with algorithms, data needs, and ROI data",
+    "questionnaire.md has domain-specific questions covering data readiness, AI expectations, and integration needs",
+    "Running SkillMatcher.match('sistema crm con inteligencia artificial para gestion de clientes') returns the CRM+IA skill"
+  ],
+  "verification": [
+    "python -c \"import yaml; data=yaml.safe_load(open('skills/crm_ia/skill.yaml')); assert data['name'] and len(data['triggers'])>=10; print('CRM+IA YAML valid')\"",
+    "python -c \"import sys; sys.path.insert(0,'.'); from skills.skill_matcher import SkillMatcher; m=SkillMatcher(); results=m.match('necesito un crm con inteligencia artificial'); assert any('CRM' in s.config.name for s in results); print('CRM+IA skill matched')\"",
+    "python -c \"from pathlib import Path; prompts=list(Path('skills/crm_ia/prompts').glob('*.md')); assert len(prompts)>=4; print(f'CRM+IA prompts: {len(prompts)} files')\""
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}

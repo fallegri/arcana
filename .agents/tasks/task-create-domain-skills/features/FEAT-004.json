@@ -1,0 +1,29 @@
+{
+  "id": "FEAT-004",
+  "type": "feat",
+  "description": "Integration and validation: (1) Add ERP domain to ContextAnalyzer REGULATORY_DOMAINS if not done in FEAT-001, (2) Add CRM domain to ContextAnalyzer REGULATORY_DOMAINS, (3) Add specific ERP/CRM entities to RequirementsEngineer._detect_entities, (4) Validate all skills load correctly via SkillMatcher, (5) Run comprehensive integration test.",
+  "status": "pending",
+  "steps": [
+    "In arcana_builder/requirements_engineer.py, add ERP-specific entities to the entity_map in _detect_entities method: 'erp' -> {'name': 'ERPModule', 'fields': ['id','nombre','tipo','configuracion','estado','dependencias']}, 'contabilidad' -> (already exists as factura, extend), 'modulo' -> {'name': 'Module', 'fields': ['id','nombre','tipo','version','activo','configuracion']}, 'orden de compra' -> {'name': 'PurchaseOrder', 'fields': ['id','proveedor_id','items','total','estado','fecha','aprobador']}, 'planilla' -> {'name': 'Payroll', 'fields': ['id','empleado_id','periodo','salario_base','deducciones','neto','estado']}",
+    "In arcana_builder/requirements_engineer.py, add CRM-specific entities to the entity_map: 'lead' -> {'name': 'Lead', 'fields': ['id','nombre','empresa','email','telefono','fuente','estado','score']}, 'oportunidad' -> {'name': 'Opportunity', 'fields': ['id','lead_id','valor','probabilidad','etapa','fecha_cierre','responsable']}, 'campaña' -> {'name': 'Campaign', 'fields': ['id','nombre','tipo','presupuesto','fecha_inicio','fecha_fin','estado','roi']}",
+    "In arcana_builder/context_analyzer.py, add 'crm' domain to REGULATORY_DOMAINS with triggers=['crm','gestion de clientes','leads','pipeline','fidelizacion'], regulations about data protection (GDPR/local), anti-spam, consent management, questions about data sources, consent mechanisms, international data transfer, and bibliography about CRM regulations.",
+    "Create a validation script at scripts/validate_skills.py that: (1) Loads all skills via SkillMatcher, (2) Tests trigger matching for ERP, CRM+IA, UX+IA, (3) Verifies all prompt files load correctly, (4) Checks ContextAnalyzer detects ERP and CRM regulatory needs, (5) Prints a summary report.",
+    "Run the validation script and fix any issues found."
+  ],
+  "acceptance_criteria": [
+    "RequirementsEngineer._detect_entities recognizes ERP-specific keywords (erp, modulo, planilla, orden de compra)",
+    "RequirementsEngineer._detect_entities recognizes CRM-specific keywords (lead, oportunidad, campaña)",
+    "ContextAnalyzer.REGULATORY_DOMAINS has both 'erp' and 'crm' entries",
+    "scripts/validate_skills.py exists and runs without errors",
+    "All 3 new skills (ERP, CRM+IA, UX+IA) load and match their expected triggers",
+    "SkillMatcher reports the correct total number of loaded skills (existing + 3 new)"
+  ],
+  "verification": [
+    "python scripts/validate_skills.py",
+    "python -c \"import sys; sys.path.insert(0,'.'); from skills.skill_matcher import SkillMatcher; m=SkillMatcher(); skills=m.list_available(); print(f'Total skills: {len(skills)}'); assert len(skills)>=10\"",
+    "python -c \"import sys; sys.path.insert(0,'.'); from arcana_builder.context_analyzer import ContextAnalyzer; a=ContextAnalyzer(); assert 'erp' in a.REGULATORY_DOMAINS; assert 'crm' in a.REGULATORY_DOMAINS; print('Both ERP and CRM regulatory domains configured')\"",
+    "python -c \"import sys; sys.path.insert(0,'.'); from arcana_builder.requirements_engineer import RequirementsEngineer; r=RequirementsEngineer(); a=r.analyze('sistema erp con modulo de planilla y crm con leads'); assert any(e['name']=='Lead' for e in a.proposed_entities); print('CRM entities detected')\""
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}
