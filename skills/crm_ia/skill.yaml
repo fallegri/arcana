@@ -13,6 +13,7 @@ triggers:
   - "pipeline de ventas"
   - "lead scoring"
   - "lead"
+  - "leads"
   - "segmentacion de clientes"
   - "churn"
   - "retencion de clientes"

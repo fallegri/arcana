@@ -159,6 +159,30 @@ class TestERPFalsePositives:
             f"ERP should not activate on casual 'compras'. Got: {names}"
         )
 
+    def test_interprete_does_not_trigger_erp(self, matcher):
+        """'interprete de comandos' no debe activar ERP (erp es subcadena de interprete)."""
+        results = matcher.match("interprete de comandos")
+        names = [s.config.name for s in results]
+        assert "ERP Systems" not in names, (
+            f"ERP should not activate on 'interprete' (substring 'erp'). Got: {names}"
+        )
+
+    def test_interpolation_does_not_trigger_erp(self, matcher):
+        """'interpolation engine' no debe activar ERP (erp es subcadena de interpolation)."""
+        results = matcher.match("interpolation engine for data processing")
+        names = [s.config.name for s in results]
+        assert "ERP Systems" not in names, (
+            f"ERP should not activate on 'interpolation' (substring 'erp'). Got: {names}"
+        )
+
+    def test_excerpt_does_not_trigger_erp(self, matcher):
+        """'excerpt from document' no debe activar ERP."""
+        results = matcher.match("show an excerpt from the document")
+        names = [s.config.name for s in results]
+        assert "ERP Systems" not in names, (
+            f"ERP should not activate on 'excerpt' (substring 'erp'). Got: {names}"
+        )
+
 
 # ═══════════════════════════════════════════════════════════════
 # TEST: CRM TRIGGER MATCHING
@@ -191,6 +215,22 @@ class TestCRMTriggers:
         names = [s.config.name for s in results]
         assert "CRM + Inteligencia Artificial" not in names, (
             f"CRM should not activate on generic 'contactos'. Got: {names}"
+        )
+
+    def test_leadership_does_not_trigger_crm(self, matcher):
+        """'leadership' no debe activar CRM+IA (lead es subcadena de leadership)."""
+        results = matcher.match("leadership training platform")
+        names = [s.config.name for s in results]
+        assert "CRM + Inteligencia Artificial" not in names, (
+            f"CRM should not activate on 'leadership' (substring 'lead'). Got: {names}"
+        )
+
+    def test_misleading_does_not_trigger_crm(self, matcher):
+        """'misleading' no debe activar CRM+IA (lead es subcadena de misleading)."""
+        results = matcher.match("misleading content detector")
+        names = [s.config.name for s in results]
+        assert "CRM + Inteligencia Artificial" not in names, (
+            f"CRM should not activate on 'misleading' (substring 'lead'). Got: {names}"
         )
 
 
@@ -241,6 +281,30 @@ class TestUXTriggers:
         names = [s.config.name for s in results]
         assert "UX + Inteligencia Artificial" not in names, (
             f"UX should not activate on generic 'personalizacion'. Got: {names}"
+        )
+
+    def test_luxury_does_not_trigger_ux(self, matcher):
+        """'luxury' no debe activar UX+IA (ux es subcadena de luxury)."""
+        results = matcher.match("luxury hotel booking app")
+        names = [s.config.name for s in results]
+        assert "UX + Inteligencia Artificial" not in names, (
+            f"UX should not activate on 'luxury' (substring 'ux'). Got: {names}"
+        )
+
+    def test_tuxedo_does_not_trigger_ux(self, matcher):
+        """'tuxedo' no debe activar UX+IA (ux es subcadena de tuxedo)."""
+        results = matcher.match("tuxedo rental management system")
+        names = [s.config.name for s in results]
+        assert "UX + Inteligencia Artificial" not in names, (
+            f"UX should not activate on 'tuxedo' (substring 'ux'). Got: {names}"
+        )
+
+    def test_redux_does_not_trigger_ux(self, matcher):
+        """'redux' no debe activar UX+IA (ux es subcadena de redux)."""
+        results = matcher.match("redux state management library")
+        names = [s.config.name for s in results]
+        assert "UX + Inteligencia Artificial" not in names, (
+            f"UX should not activate on 'redux' (substring 'ux'). Got: {names}"
         )
 
 
@@ -328,6 +392,30 @@ class TestContextAnalyzer:
             f"ERP regulatory should not trigger on 'inventario' alone. Got domains: {domains}"
         )
 
+    def test_cicd_pipeline_does_not_trigger_crm_regulatory(self, context_analyzer):
+        """'ci/cd pipeline automatizado' no debe activar dominio regulatorio CRM."""
+        analysis = context_analyzer.analyze("ci/cd pipeline automatizado para deploy", [], [])
+        domains = [r.domain for r in analysis.regulatory_requirements]
+        assert "crm" not in domains, (
+            f"CRM regulatory should not trigger on generic 'pipeline'. Got domains: {domains}"
+        )
+
+    def test_data_pipeline_does_not_trigger_crm_regulatory(self, context_analyzer):
+        """'pipeline de datos' no debe activar dominio regulatorio CRM."""
+        analysis = context_analyzer.analyze("pipeline de datos para machine learning", [], [])
+        domains = [r.domain for r in analysis.regulatory_requirements]
+        assert "crm" not in domains, (
+            f"CRM regulatory should not trigger on 'pipeline de datos'. Got domains: {domains}"
+        )
+
+    def test_pipeline_de_ventas_triggers_crm_regulatory(self, context_analyzer):
+        """'pipeline de ventas' SI debe activar dominio regulatorio CRM."""
+        analysis = context_analyzer.analyze("gestionar pipeline de ventas y clientes", [], [])
+        domains = [r.domain for r in analysis.regulatory_requirements]
+        assert "crm" in domains, (
+            f"CRM regulatory should trigger on 'pipeline de ventas'. Got domains: {domains}"
+        )
+
 
 # ═══════════════════════════════════════════════════════════════
 # TEST: PROMPT FILES EXIST AND LOAD
@@ -343,7 +431,13 @@ class TestPromptFiles:
     ])
     def test_prompt_files_exist_and_load(self, matcher, skill_name, expected_prompts):
         """Cada skill debe tener sus archivos de prompt cargados."""
-        results = matcher.match(skill_name if skill_name != "ux_ia" else "experiencia de usuario")
+        # Use specific trigger phrases that activate each skill
+        match_inputs = {
+            "erp": "sistema erp empresarial",
+            "crm_ia": "sistema crm para clientes",
+            "ux_ia": "experiencia de usuario",
+        }
+        results = matcher.match(match_inputs[skill_name])
         skill = next((s for s in results if skill_name in s.config.name.lower() or
                       (skill_name == "erp" and s.config.name == "ERP Systems") or
                       (skill_name == "crm_ia" and "CRM" in s.config.name) or

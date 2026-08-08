@@ -64,15 +64,20 @@ class SkillMatcher:
         """
         Detecta skills que deben activarse según el input del usuario.
 
+        Usa matching con word-boundary (space-padded) para evitar que
+        triggers cortos como "ux", "erp", "lead" coincidan como
+        subcadenas dentro de palabras (luxury, interprete, leadership).
+
         Returns:
             Lista de ActiveSkills ordenados por prioridad
         """
         text_lower = user_input.lower()
+        padded_text = f" {text_lower} "
         activated = []
 
         for skill_name, config in self._skills.items():
-            # Verificar si algún trigger coincide
-            if any(trigger in text_lower for trigger in config.triggers):
+            # Verificar si algún trigger coincide como palabra completa
+            if any(f" {trigger} " in padded_text for trigger in config.triggers):
                 skill = self._load_skill_content(skill_name, config)
                 activated.append(skill)
 

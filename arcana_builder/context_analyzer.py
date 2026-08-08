@@ -256,7 +256,7 @@ class ContextAnalyzer:
         },
         "crm": {
             "domain": "crm",
-            "triggers": ["crm", "gestion de clientes", "leads", "pipeline",
+            "triggers": ["crm", "gestion de clientes", "leads", "pipeline de ventas",
                          "fidelizacion", "segmentacion de clientes"],
             "regulations": [
                 "Ley de Protección de Datos Personales (GDPR/equivalente local)",
@@ -463,11 +463,12 @@ class ContextAnalyzer:
     def _detect_regulatory_needs(self, text: str) -> List[RegulatoryRequirement]:
         """Detecta si el dominio requiere contexto regulatorio."""
         text_lower = text.lower()
+        padded_text = f" {text_lower} "
         requirements = []
 
         for domain_key, domain_data in self.REGULATORY_DOMAINS.items():
             triggers = domain_data["triggers"]
-            if any(trigger in text_lower for trigger in triggers):
+            if any(f" {trigger} " in padded_text for trigger in triggers):
                 requirements.append(RegulatoryRequirement(
                     domain=domain_data["domain"],
                     regulation=domain_data["regulations"],
