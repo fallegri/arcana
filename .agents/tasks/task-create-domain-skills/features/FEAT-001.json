@@ -2,7 +2,7 @@
   "id": "FEAT-001",
   "type": "feat",
   "description": "Create the ERP skill - the highest priority skill. Must include: 10 ERP modules (Oracle standard), 6 deployment architectures, domain-specific elicitation questions, implementation methodology, and integration with RequirementsEngineer/ContextAnalyzer patterns. Based on knowledge from: Analisis_teorico_de_erp_y_crm.md, erp software libre.md, and implementacion de un software tipo erp en la empresa de servicios logisticos transfenix logistics.md.",
-  "status": "in_progress",
+  "status": "completed",
   "steps": [
     "Create skills/erp/skill.yaml with: name='ERP Systems', description covering ERP modules + architectures + implementation, category='domain', priority=9, triggers=['erp','planificacion de recursos','inventario','contabilidad','facturacion','compras','ventas','recursos humanos','modulo','gestion empresarial','odoo','sap','oracle','openbravo','manufactura','produccion','cadena de suministro','supply chain','mrp','logistica'], dependencies=['sqlalchemy','fastapi']",
     "Create skills/erp/prompts/modules.md - Expert document covering the 10 Oracle ERP modules: (1) Finanzas/Contabilidad, (2) Compras/Procurement, (3) Ventas/Order Management, (4) Inventario/Warehouse, (5) Produccion/Manufacturing, (6) RRHH/Human Resources, (7) CRM (Customer Relationship Management), (8) Proyectos/Project Management, (9) Supply Chain Management (SCM), (10) Business Intelligence/Analytics. For each module: description, core entities, key operations, typical business rules, and integration points with other modules.",
@@ -27,5 +27,5 @@
     "python -c \"import sys; sys.path.insert(0,'.'); from arcana_builder.context_analyzer import ContextAnalyzer; a=ContextAnalyzer(); r=a.analyze('sistema erp facturacion inventario',[], []); assert r.needs_regulatory_context; print('Context analyzer detects ERP regulatory needs')\""
   ],
   "blocked_reason": null,
-  "findings": ""
+  "findings": "All verification commands pass. PyYAML needed to be installed (pip install pyyaml) for SkillMatcher tests since the environment had a fresh Python 3.11.15 via pyenv. Context analyzer test worked without pyyaml since it only uses stdlib. The ERP skill loads 4 prompts and matches on 20 triggers with priority 9."
 }
