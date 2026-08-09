@@ -1,0 +1,31 @@
+{
+  "id": "FEAT-001",
+  "type": "feat",
+  "description": "Create the ERP skill - the highest priority skill. Must include: 10 ERP modules (Oracle standard), 6 deployment architectures, domain-specific elicitation questions, implementation methodology, and integration with RequirementsEngineer/ContextAnalyzer patterns. Based on knowledge from: Analisis_teorico_de_erp_y_crm.md, erp software libre.md, and implementacion de un software tipo erp en la empresa de servicios logisticos transfenix logistics.md.",
+  "status": "completed",
+  "steps": [
+    "Create skills/erp/skill.yaml with: name='ERP Systems', description covering ERP modules + architectures + implementation, category='domain', priority=9, triggers=['erp','planificacion de recursos','inventario','contabilidad','facturacion','compras','ventas','recursos humanos','modulo','gestion empresarial','odoo','sap','oracle','openbravo','manufactura','produccion','cadena de suministro','supply chain','mrp','logistica'], dependencies=['sqlalchemy','fastapi']",
+    "Create skills/erp/prompts/modules.md - Expert document covering the 10 Oracle ERP modules: (1) Finanzas/Contabilidad, (2) Compras/Procurement, (3) Ventas/Order Management, (4) Inventario/Warehouse, (5) Produccion/Manufacturing, (6) RRHH/Human Resources, (7) CRM (Customer Relationship Management), (8) Proyectos/Project Management, (9) Supply Chain Management (SCM), (10) Business Intelligence/Analytics. For each module: description, core entities, key operations, typical business rules, and integration points with other modules.",
+    "Create skills/erp/prompts/architectures.md - Expert document covering the 6 ERP deployment architectures: (1) On-premise monolith, (2) Client-server, (3) Three-tier (presentation/logic/data), (4) Cloud SaaS, (5) Hybrid (on-premise + cloud), (6) Microservices/modular. For each: when to use, advantages, disadvantages, technical requirements, scalability considerations.",
+    "Create skills/erp/prompts/implementation.md - Expert methodology for ERP implementation projects following the phases from the bibliography: (1) Viability analysis, (2) Requirements/needs analysis, (3) ERP selection, (4) Scope definition and architecture decision, (5) Action planning and budgeting, (6) Team formation, (7) Initial testing/pilot, (8) Data migration, (9) Installation and configuration, (10) Training, (11) Go-live and monitoring, (12) Continuous improvement. Include risk factors, success criteria, and cost estimation guidelines.",
+    "Create skills/erp/prompts/questionnaire.md - Domain-specific elicitation questions organized by ERP module. For each of the 10 modules, provide 5-8 specific questions the Requirements Engineer should ask when a user mentions that module. Include questions about: current processes, pain points, data volume, integration needs, regulatory requirements, and migration from existing systems.",
+    "Add an 'erp' entry to arcana_builder/context_analyzer.py REGULATORY_DOMAINS dict with domain='erp', triggers=['erp','planificacion de recursos','gestion empresarial','modulo contable','facturacion electronica','inventario'], regulations covering data protection, electronic invoicing, tax compliance, and industry-specific regulations, questions about jurisdiction, electronic invoicing system, audit requirements, data migration, and integration with external systems, and bibliography referencing ERP implementation standards."
+  ],
+  "acceptance_criteria": [
+    "skills/erp/skill.yaml exists and is valid YAML with all required SkillConfig fields",
+    "skills/erp/prompts/ contains at least 4 MD files: modules.md, architectures.md, implementation.md, questionnaire.md",
+    "modules.md covers all 10 Oracle ERP modules with entities, operations, and business rules for each",
+    "architectures.md covers all 6 deployment architectures with pros/cons/use-cases",
+    "implementation.md provides a complete ERP implementation methodology with phases and risk factors",
+    "questionnaire.md has specific questions organized by module (5+ questions per module)",
+    "ContextAnalyzer.REGULATORY_DOMAINS has a new 'erp' entry with triggers, regulations, questions, and bibliography",
+    "Running SkillMatcher.match('necesito un erp para mi empresa') returns the ERP skill as an ActiveSkill"
+  ],
+  "verification": [
+    "python -c \"import yaml; data=yaml.safe_load(open('skills/erp/skill.yaml')); assert data['name'] and data['triggers'] and data['priority']; print('YAML valid')\"",
+    "python -c \"import sys; sys.path.insert(0,'.'); from skills.skill_matcher import SkillMatcher; m=SkillMatcher(); results=m.match('necesito un sistema erp'); assert any(s.config.name=='ERP Systems' for s in results); print('ERP skill matched')\"",
+    "python -c \"import sys; sys.path.insert(0,'.'); from arcana_builder.context_analyzer import ContextAnalyzer; a=ContextAnalyzer(); r=a.analyze('sistema erp facturacion inventario',[], []); assert r.needs_regulatory_context; print('Context analyzer detects ERP regulatory needs')\""
+  ],
+  "blocked_reason": null,
+  "findings": "All verification commands pass. PyYAML needed to be installed (pip install pyyaml) for SkillMatcher tests since the environment had a fresh Python 3.11.15 via pyenv. Context analyzer test worked without pyyaml since it only uses stdlib. The ERP skill loads 4 prompts and matches on 20 triggers with priority 9."
+}

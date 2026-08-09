@@ -1,0 +1,35 @@
+{
+  "id": "FEAT-006",
+  "type": "fix",
+  "description": "Address v2 semantic review findings: implement word-boundary matching for short triggers to prevent false positives (ux in luxury, erp in interprete, lead in leadership), and replace overly broad 'pipeline' trigger with 'pipeline de ventas' in CRM regulatory domain.",
+  "status": "completed",
+  "steps": [
+    "Modify SkillMatcher.match() to use space-padded matching: pad input text and triggers with spaces so short triggers only match as whole words",
+    "Replace 'pipeline' with 'pipeline de ventas' in ContextAnalyzer CRM REGULATORY_DOMAINS triggers",
+    "Add pytest tests for new false-positive scenarios: luxury not triggering UX, interprete not triggering ERP, leadership not triggering CRM",
+    "Add pytest tests to confirm legitimate triggers still work: standalone 'erp', standalone 'ux', standalone 'lead'",
+    "Verify all existing 37 tests still pass with the new matching logic"
+  ],
+  "acceptance_criteria": [
+    "'luxury hotel booking' does NOT activate UX+IA skill",
+    "'interprete de comandos' does NOT activate ERP skill",
+    "'leadership training platform' does NOT activate CRM+IA skill",
+    "'necesito un erp' still correctly activates ERP skill",
+    "'mejorar ux del producto' still correctly activates UX+IA skill",
+    "'necesito gestionar leads de marketing' still correctly activates CRM+IA skill",
+    "'ci/cd pipeline automatizado' does NOT trigger CRM regulatory domain",
+    "All existing 37 pytest tests still pass",
+    "scripts/validate_skills.py still passes all checks"
+  ],
+  "verification": [
+    "python scripts/validate_skills.py",
+    "python -m pytest tests/unit/test_skill_integration.py -v",
+    "python -c \"import sys; sys.path.insert(0,'.'); from skills.skill_matcher import SkillMatcher; m=SkillMatcher(); r=m.match('luxury hotel booking'); names=[s.config.name for s in r]; assert 'UX + Inteligencia Artificial' not in names; print(f'PASS: luxury does not trigger UX. Got: {names}')\"",
+    "python -c \"import sys; sys.path.insert(0,'.'); from skills.skill_matcher import SkillMatcher; m=SkillMatcher(); r=m.match('interprete de comandos'); names=[s.config.name for s in r]; assert 'ERP Systems' not in names; print(f'PASS: interprete does not trigger ERP. Got: {names}')\"",
+    "python -c \"import sys; sys.path.insert(0,'.'); from skills.skill_matcher import SkillMatcher; m=SkillMatcher(); r=m.match('leadership training platform'); names=[s.config.name for s in r]; assert 'CRM + Inteligencia Artificial' not in names; print(f'PASS: leadership does not trigger CRM. Got: {names}')\"",
+    "python -c \"import sys; sys.path.insert(0,'.'); from skills.skill_matcher import SkillMatcher; m=SkillMatcher(); r=m.match('necesito un erp'); names=[s.config.name for s in r]; assert 'ERP Systems' in names; print(f'PASS: erp still triggers. Got: {names}')\"",
+    "python -c \"import sys; sys.path.insert(0,'.'); from skills.skill_matcher import SkillMatcher; m=SkillMatcher(); r=m.match('mejorar ux del producto'); names=[s.config.name for s in r]; assert 'UX + Inteligencia Artificial' in names; print(f'PASS: ux still triggers when standalone. Got: {names}')\""
+  ],
+  "blocked_reason": null,
+  "findings": "All 48 pytest tests pass (37 original + 11 new). All 7 validation checks pass. Space-padded matching eliminates all substring false positives. Added 'leads' (plural) to CRM triggers since the space-padded approach requires exact word matching. Fixed the crm_ia prompt-loading test to use a proper CRM trigger phrase instead of the skill directory name."
+}

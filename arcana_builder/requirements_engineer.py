@@ -310,6 +310,16 @@ class RequirementsEngineer:
             "tarea": {"name": "Task", "fields": ["id", "titulo", "descripcion", "estado", "prioridad", "user_id", "fecha_limite"]},
             "receta": {"name": "Recipe", "fields": ["id", "nombre", "ingredientes", "instrucciones", "porciones", "tiempo_minutos", "dificultad"]},
             "ingrediente": {"name": "Ingredient", "fields": ["id", "nombre", "unidad", "stock", "precio_unitario"]},
+            # ERP
+            "erp": {"name": "ERPModule", "fields": ["id", "nombre", "tipo", "configuracion", "estado", "dependencias"]},
+            "modulo": {"name": "Module", "fields": ["id", "nombre", "tipo", "version", "activo", "configuracion"]},
+            "orden de compra": {"name": "PurchaseOrder", "fields": ["id", "proveedor_id", "items", "total", "estado", "fecha", "aprobador"]},
+            "planilla": {"name": "Payroll", "fields": ["id", "empleado_id", "periodo", "salario_base", "deducciones", "neto", "estado"]},
+            # CRM
+            "lead": {"name": "Lead", "fields": ["id", "nombre", "empresa", "email", "telefono", "fuente", "estado", "score"]},
+            "oportunidad": {"name": "Opportunity", "fields": ["id", "lead_id", "valor", "probabilidad", "etapa", "fecha_cierre", "responsable"]},
+            "campaña": {"name": "Campaign", "fields": ["id", "nombre", "tipo", "presupuesto", "fecha_inicio", "fecha_fin", "estado", "roi"]},
+            "campana": {"name": "Campaign", "fields": ["id", "nombre", "tipo", "presupuesto", "fecha_inicio", "fecha_fin", "estado", "roi"]},
         }
 
         # Siempre incluir User

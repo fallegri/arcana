@@ -1,0 +1,36 @@
+{
+  "id": "FEAT-005",
+  "type": "fix",
+  "description": "Address semantic review findings: tighten overly broad triggers in ERP/CRM/UX skills to prevent false positives, add tilde-free 'campana' entity key, remove 'inventario' from ERP regulatory domain to prevent double-triggering with ecommerce, and add proper pytest test coverage.",
+  "status": "completed",
+  "steps": [
+    "Replace generic single-word ERP triggers (ventas, compras, inventario, modulo, produccion, logistica) with specific multi-word phrases (modulo contable, modulo de compras, modulo de ventas, modulo de inventario, modulo de produccion, gestion de recursos humanos, planificacion de produccion)",
+    "Replace generic CRM triggers (contactos, oportunidades, fidelizacion, retencion) with specific phrases (gestion de contactos, oportunidades de venta, fidelizacion de clientes, retencion de clientes, lead scoring)",
+    "Replace generic UX triggers (ui, prototipo, personalizacion, accesibilidad) with specific phrases (diseno ui, interfaz ui, prototipo ux, prototipo de interfaz, personalizacion ux, personalizacion de interfaz, accesibilidad web)",
+    "Add 'campana' (without tilde) as additional entity key in RequirementsEngineer mapping to Campaign entity",
+    "Remove 'inventario' from ERP regulatory domain triggers in ContextAnalyzer",
+    "Create tests/unit/test_skill_integration.py with 37 pytest tests covering: skill loading, trigger matching (positive), false positive prevention, entity detection, tilde handling, and regulatory domain detection",
+    "Update scripts/validate_skills.py test inputs to use the new specific trigger phrases"
+  ],
+  "acceptance_criteria": [
+    "'tienda online con carrito de compras' does NOT activate ERP skill",
+    "'modulo de login con 2FA' does NOT activate ERP skill",
+    "'app de contactos personal' does NOT activate CRM skill",
+    "'prototipo de cohete' does NOT activate UX skill",
+    "'requisito del circuito' (containing 'ui' substring) does NOT activate UX skill",
+    "'campana de marketing' (without tilde) detects Campaign entity",
+    "'tienda con inventario' does NOT trigger ERP regulatory domain",
+    "'necesito un sistema erp para manufactura' still correctly activates ERP skill",
+    "37 pytest tests pass in tests/unit/test_skill_integration.py",
+    "scripts/validate_skills.py still passes all 7 checks"
+  ],
+  "verification": [
+    "python scripts/validate_skills.py",
+    "python -m pytest tests/unit/test_skill_integration.py -v",
+    "python -c \"import sys; sys.path.insert(0,'.'); from skills.skill_matcher import SkillMatcher; m=SkillMatcher(); r=m.match('tienda online con carrito de compras'); names=[s.config.name for s in r]; assert 'ERP Systems' not in names; print(f'PASS: tienda online does not trigger ERP. Got: {names}')\"",
+    "python -c \"import sys; sys.path.insert(0,'.'); from skills.skill_matcher import SkillMatcher; m=SkillMatcher(); r=m.match('necesito un sistema erp para manufactura'); names=[s.config.name for s in r]; assert 'ERP Systems' in names; print(f'PASS: ERP triggers correctly. Got: {names}')\"",
+    "python -c \"import sys; sys.path.insert(0,'.'); from arcana_builder.requirements_engineer import RequirementsEngineer; r=RequirementsEngineer(); a=r.analyze('campana de marketing para leads'); assert any(e['name']=='Campaign' for e in a.proposed_entities); print('PASS: Campaign detected without tilde')\""
+  ],
+  "blocked_reason": null,
+  "findings": "All 37 pytest tests pass. All 7 validation script checks pass. All orchestrator verification commands pass. The trigger refactoring successfully prevents false positives while maintaining correct activation for domain-specific inputs."
+}

@@ -1,0 +1,28 @@
+{
+  "id": "FEAT-003",
+  "type": "feat",
+  "description": "Create the UX+IA skill based on the 7 UX+IA knowledge files. Must cover: UX fundamentals (user-centered design), AI-driven UX techniques (personalization, A/B testing automation, predictive interfaces, accessibility), evaluation methodologies (heuristic evaluation, Nielsen/Hassan Montero), and domain-specific elicitation questions. Based on knowledge from: Uso de la IA en tecnicas de experiencia de usuario.md, De la arquitectura de informacion a la experiencia de usuario.md, Experiencia Afectiva Usuario en ambientes con IA.md, and 4 other UX+IA papers.",
+  "status": "completed",
+  "steps": [
+    "Create skills/ux_ia/skill.yaml with: name='UX + Inteligencia Artificial', description covering AI-enhanced user experience design, category='design', priority=8, triggers=['ux','experiencia de usuario','usabilidad','interfaz de usuario','ui','user experience','prototipo','wireframe','accesibilidad','wcag','heuristica','personalizacion','user journey','mapa de empatia','buyer persona','diseno centrado en el usuario','evaluacion heuristica','test de usabilidad'], dependencies=['figma','tailwindcss']",
+    "Create skills/ux_ia/prompts/methodology.md - Expert UX methodology document covering: (1) User-Centered Design process (ISO 9241-210), (2) UX Research techniques (interviews, surveys, card sorting, usability testing), (3) UX Deliverables (empathy map, buyer persona, user journey map, information architecture, wireframes, prototypes), (4) UX Metrics (SUS score, task completion rate, error rate, time on task), (5) Accessibility standards (WCAG 2.1 AA, ISO 9241-171). Follow the pattern from spec_engineer/prompts/methodology.md.",
+    "Create skills/ux_ia/prompts/ai_techniques.md - Expert document on AI applications in UX: (1) Personalization engines (content, layout, recommendations), (2) A/B testing automation and multi-armed bandits, (3) Predictive interfaces (autocomplete, smart defaults), (4) AI-powered prototyping tools (Visily, Uizard, Mockflow per bibliography), (5) Sentiment analysis for user feedback, (6) Accessibility AI (auto alt-text, contrast checkers, screen reader optimization), (7) Chatbot/conversational UX design. For each: when to use, implementation complexity, ethical considerations.",
+    "Create skills/ux_ia/prompts/evaluation.md - Expert document on UX evaluation methods: (1) Heuristic evaluation (Nielsen's 10 heuristics + Hassan Montero/Yusef heuristics from bibliography), (2) Cognitive walkthrough, (3) A/B testing methodology, (4) Analytics-driven evaluation (funnel analysis, heatmaps, session replay), (5) Scoring rubric for AI-generated prototypes. Include specific evaluation criteria and scoring scales.",
+    "Create skills/ux_ia/prompts/questionnaire.md - Domain-specific elicitation questions for UX+IA projects: (1) Target users (demographics, tech literacy, disabilities), (2) Usage context (device, environment, frequency), (3) Current pain points (from existing product or competitor), (4) Personalization needs and data available, (5) Accessibility requirements, (6) Design constraints (brand guidelines, existing design system), (7) Success metrics definition."
+  ],
+  "acceptance_criteria": [
+    "skills/ux_ia/skill.yaml exists and is valid YAML with all SkillConfig fields",
+    "skills/ux_ia/prompts/ contains methodology.md, ai_techniques.md, evaluation.md, questionnaire.md",
+    "methodology.md covers UCD process, research techniques, deliverables, metrics, and accessibility",
+    "ai_techniques.md covers at least 5 AI applications in UX with ethical considerations",
+    "evaluation.md includes both Nielsen and Hassan Montero heuristics from the bibliography",
+    "Running SkillMatcher.match('necesito mejorar la experiencia de usuario con IA') returns the UX+IA skill"
+  ],
+  "verification": [
+    "python -c \"import yaml; data=yaml.safe_load(open('skills/ux_ia/skill.yaml')); assert data['name'] and len(data['triggers'])>=10; print('UX+IA YAML valid')\"",
+    "python -c \"import sys; sys.path.insert(0,'.'); from skills.skill_matcher import SkillMatcher; m=SkillMatcher(); results=m.match('necesito mejorar la experiencia de usuario con inteligencia artificial'); assert any('UX' in s.config.name for s in results); print('UX+IA skill matched')\"",
+    "python -c \"from pathlib import Path; prompts=list(Path('skills/ux_ia/prompts').glob('*.md')); assert len(prompts)>=4; print(f'UX+IA prompts: {len(prompts)} files')\""
+  ],
+  "blocked_reason": null,
+  "findings": "All verification commands pass. UX+IA skill loads successfully with SkillMatcher (9 total skills now). YAML has 18 triggers, 4 prompt files created (methodology.md, ai_techniques.md, evaluation.md, questionnaire.md). Trigger matching works for 'experiencia de usuario con inteligencia artificial'. evaluation.md includes both Nielsen's 10 heuristics and Hassan Montero/Yusef heuristics. ai_techniques.md covers 8 AI applications (personalization, A/B bandits, predictive interfaces, AI prototyping tools, sentiment analysis, accessibility AI, chatbots, generative UI) each with ethical considerations."
+}
